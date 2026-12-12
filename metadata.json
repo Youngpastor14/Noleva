@@ -1,0 +1,6 @@
+{
+  "name": "NŌLEVA Stays",
+  "description": "Curated Stays & Hospitality — Thoughtfully curated apartments, penthouses, villas and private residences in Lagos and select future destinations. Arrive well. Stay beautifully.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
