@@ -31,7 +31,8 @@ export interface SpatialStudyPlate {
   title: string;
   caption: string;
   aspectNote: string;
-  motif: 'living' | 'bedroom' | 'bath' | 'terrace' | 'exterior' | 'workspace';
+  image: string;
+  imageAlt: string;
 }
 
 export interface Property {
@@ -58,7 +59,7 @@ export interface Property {
   amenities: AmenityKey[];
   houseRules: string[];
   spatialPlates: SpatialStudyPlate[];
-  illustrativeStatus: string;
+  availabilityStatus: string;
   isFeatured?: boolean;
 }
 
@@ -67,13 +68,19 @@ export const HERO_IMAGE = {
   alt: 'Warm arched doorway opening onto a serene contemporary Lagos residence at golden hour',
 };
 
+export const BRAND_INTRO_IMAGE = {
+  src: '/src/assets/images/brand_intro_foyer_1797065287569.jpg',
+  alt: 'Sunlit architectural foyer with arched timber doorway and travertine console table in a Lagos residence',
+};
+
 export const COLLECTIONS: {
   slug: CollectionSlug;
   title: string;
   subtitle: string;
   description: string;
   categoriesIncluded: PropertyCategory[];
-  motif: 'city' | 'penthouse' | 'residence' | 'villa';
+  image: string;
+  imageAlt: string;
 }[] = [
   {
     slug: 'city-stays',
@@ -82,7 +89,9 @@ export const COLLECTIONS: {
     description:
       'Composed apartments and executive suites suited to unhurried business travel and short city pauses.',
     categoriesIncluded: ['Executive Suite', 'Premium Apartment'],
-    motif: 'city',
+    image: '/src/assets/images/collection_city_stays_1797065286553.jpg',
+    imageAlt:
+      'Tailored city apartment living room in Victoria Island with warm oak desk, linen seating, and soft afternoon light',
   },
   {
     slug: 'penthouse-living',
@@ -91,7 +100,9 @@ export const COLLECTIONS: {
     description:
       'Elevated residences framed by Atlantic light, generous entertaining rooms, and horizon views.',
     categoriesIncluded: ['Luxury Penthouse'],
-    motif: 'penthouse',
+    image: '/src/assets/images/collection_penthouse_living_1797065286457.jpg',
+    imageAlt:
+      'High-floor coastal penthouse terrace and lounge at golden hour overlooking the Atlantic shoreline',
   },
   {
     slug: 'private-residences',
@@ -100,7 +111,9 @@ export const COLLECTIONS: {
     description:
       'Architectural homes built around walled gardens, quiet privacy, and longer residential rhythms.',
     categoriesIncluded: ['Private Residence'],
-    motif: 'residence',
+    image: '/src/assets/images/collection_private_residences_1797065288694.jpg',
+    imageAlt:
+      'Serene private residence dining and kitchen pavilion opening onto a walled tropical garden courtyard',
   },
   {
     slug: 'luxury-villas',
@@ -109,7 +122,9 @@ export const COLLECTIONS: {
     description:
       'Expansive multi-suite retreats with private outdoor terraces, pool pavilions, and generous gathering spaces.',
     categoriesIncluded: ['Private Villa'],
-    motif: 'villa',
+    image: '/src/assets/images/collection_luxury_villas_1797065286840.jpg',
+    imageAlt:
+      'Contemporary coastal villa exterior with timber louvres, stone pool terrace, and tropical greenery at dusk',
   },
 ];
 
@@ -176,40 +191,45 @@ export const PROPERTIES: Property[] = [
       {
         id: 'aurelle-exterior',
         title: 'Architectural Exterior',
-        caption: 'Curved glazing and recessed coastal terraces designed to filter Atlantic glare.',
-        aspectNote: 'Elevation Study · East-West Aspect',
-        motif: 'exterior',
+        caption: 'Curved coastal glazing and waterfront promenade overlooking the Atlantic Ocean at dusk.',
+        aspectNote: 'Eko Atlantic Waterfront · East-West Aspect',
+        image: '/src/assets/images/dest_eko_atlantic_1797065783531.jpg',
+        imageAlt: 'Modern waterfront apartment facade and promenade in Eko Atlantic, Lagos at twilight',
       },
       {
         id: 'aurelle-living',
         title: 'Living Room',
         caption: 'Slatted timber ceiling plane over custom bouclé seating and travertine tables.',
         aspectNote: 'Main Reception · 92 sqm Open Span',
-        motif: 'living',
+        image: '/src/assets/images/aurelle_penthouse_eko_1797064395232.jpg',
+        imageAlt: 'The Aurelle Penthouse main living salon with slatted timber ceiling and skyline glazing',
       },
       {
         id: 'aurelle-bedroom',
         title: 'Master Bedroom',
-        caption: 'Acoustic drapery, bespoke oak millwork, and warm bedside reading sconces.',
+        caption: 'Acoustic drapery, walnut wall panelling, and travertine en-suite doorway overlooking dusk.',
         aspectNote: 'Primary Suite · Horizon Facing',
-        motif: 'bedroom',
+        image: '/src/assets/images/aurelle_master_suite_1797065288054.jpg',
+        imageAlt: 'The Aurelle Penthouse master bedroom suite with walnut panelling overlooking the evening coast',
       },
       {
         id: 'aurelle-bath',
         title: 'Stone Bathroom',
-        caption: 'Honed limestone vanity, walk-in rain enclosure, and brushed brass fixtures.',
+        caption: 'Honed cream travertine vanity, walk-in glass rain shower, and brushed brass fixtures.',
         aspectNote: 'En-Suite Bath · Natural Daylight',
-        motif: 'bath',
+        image: '/src/assets/images/aurelle_stone_bath_1797065784542.jpg',
+        imageAlt: 'Honed cream travertine penthouse spa bathroom with double vanity, freestanding tub, and brushed brass taps',
       },
       {
         id: 'aurelle-balcony',
         title: 'Balcony & City Views',
         caption: 'Wrap-around glass balustrade opening onto twilight coastal and skyline vistas.',
         aspectNote: 'Private Terrace · Atlantic Dusk',
-        motif: 'terrace',
+        image: '/src/assets/images/collection_penthouse_living_1797065286457.jpg',
+        imageAlt: 'Elevated penthouse terrace lounge at golden hour overlooking the Atlantic coastline',
       },
     ],
-    illustrativeStatus: 'Illustrative demo listing · Subject to concierge verification',
+    availabilityStatus: 'Direct concierge booking · Immediate availability review',
     isFeatured: true,
   },
   {
@@ -262,24 +282,27 @@ export const PROPERTIES: Property[] = [
         title: 'Dining & Salon',
         caption: 'Six-seat pale oak dining table beside full-height folding terrace doors.',
         aspectNote: 'Living & Dining · Morning Light',
-        motif: 'living',
+        image: '/src/assets/images/solace_residence_ikoyi_1797064395587.jpg',
+        imageAlt: 'The Solace Residence open-plan dining room and sunlit living salon in Ikoyi',
       },
       {
         id: 'solace-bedroom',
         title: 'Primary & Guest Suites',
         caption: 'Two restful bedrooms dressed in breathable cotton-linen bedding.',
         aspectNote: 'Private Wing · Two En-Suites',
-        motif: 'bedroom',
+        image: '/src/assets/images/aurelle_master_suite_1797065288054.jpg',
+        imageAlt: 'Tranquil en-suite bedroom finished in warm walnut timber and soft linen bedding',
       },
       {
         id: 'solace-terrace',
         title: 'Planted Balcony',
-        caption: 'Terracotta planters and slatted shade screen overlooking mature canopy.',
+        caption: 'Travertine coffee table framed by potted tropical palms in soft morning light.',
         aspectNote: 'Outdoor Niche · Leafy Aspect',
-        motif: 'terrace',
+        image: '/src/assets/images/journal_lagos_morning_1797065782619.jpg',
+        imageAlt: 'Sunlit planted balcony terrace with travertine table and lush potted tropical palms',
       },
     ],
-    illustrativeStatus: 'Illustrative demo listing · Subject to concierge verification',
+    availabilityStatus: 'Direct concierge booking · Immediate availability review',
   },
   {
     id: 'prop-03',
@@ -329,24 +352,27 @@ export const PROPERTIES: Property[] = [
         title: 'Executive Study',
         caption: 'Full-width walnut desk, task illumination, and acoustic panelling for focused calls.',
         aspectNote: 'Study Zone · Fluted Glass Screen',
-        motif: 'workspace',
+        image: '/src/assets/images/meridian_suite_vi_1797064395623.jpg',
+        imageAlt: 'Bespoke walnut study desk and fluted bronze glass partition inside The Meridian Suite',
       },
       {
         id: 'meridian-bedroom',
-        title: 'King Sanctuary',
-        caption: 'Upholstered headboard, blackout drapery, and dual-zone climate control.',
-        aspectNote: 'Sleeping Alcove · Quiet Courtyard Side',
-        motif: 'bedroom',
+        title: 'Living & Reading Lounge',
+        caption: 'Quiet seating corner, blackout drapery, and dual-zone climate control.',
+        aspectNote: 'Private Lounge · Courtyard Aspect',
+        image: '/src/assets/images/collection_city_stays_1797065286553.jpg',
+        imageAlt: 'Warm oak and linen sitting salon inside The Meridian Suite',
       },
       {
         id: 'meridian-bath',
         title: 'Walk-in Shower Suite',
         caption: 'Warm stone tiling, illuminated vanity mirror, and curated bath linens.',
         aspectNote: 'En-Suite · Brushed Brass Hardware',
-        motif: 'bath',
+        image: '/src/assets/images/aurelle_stone_bath_1797065784542.jpg',
+        imageAlt: 'Travertine stone bathroom with frameless walk-in rain shower and brushed brass taps',
       },
     ],
-    illustrativeStatus: 'Illustrative demo listing · Subject to concierge verification',
+    availabilityStatus: 'Direct concierge booking · Immediate availability review',
   },
   {
     id: 'prop-04',
@@ -398,24 +424,27 @@ export const PROPERTIES: Property[] = [
         title: 'Walled Courtyard',
         caption: 'Timber pergola, limestone pavers, and lush tropical planting for private outdoor mornings.',
         aspectNote: 'Private Garden · 58 sqm',
-        motif: 'terrace',
+        image: '/src/assets/images/maison_courtyard_lekki_1797064395649.jpg',
+        imageAlt: 'Private walled limestone courtyard with timber pergola and tropical foliage in Lekki Phase 1',
       },
       {
         id: 'maison-living',
         title: 'Indoor-Outdoor Salon',
-        caption: 'Sliding glass threshold linking the concrete-and-oak living room to the garden.',
+        caption: 'Sliding glass threshold linking the concrete-and-oak dining pavilion to the garden.',
         aspectNote: 'Ground Level · Cross-Ventilated',
-        motif: 'living',
+        image: '/src/assets/images/collection_private_residences_1797065288694.jpg',
+        imageAlt: 'Open dining pavilion and kitchen overlooking the planted garden courtyard',
       },
       {
         id: 'maison-bedroom',
         title: 'Upper Bedrooms',
         caption: 'Three calm en-suite bedrooms shielded from street noise.',
         aspectNote: 'First Floor · Three Suites',
-        motif: 'bedroom',
+        image: '/src/assets/images/aurelle_master_suite_1797065288054.jpg',
+        imageAlt: 'Upper-level serene master suite with dark timber accents and crisp cotton linens',
       },
     ],
-    illustrativeStatus: 'Illustrative demo listing · Subject to concierge verification',
+    availabilityStatus: 'Direct concierge booking · Immediate availability review',
   },
   {
     id: 'prop-05',
@@ -468,24 +497,27 @@ export const PROPERTIES: Property[] = [
         title: 'Villa & Pool Terrace',
         caption: 'Travertine terrace framing a calm plunge pool and timber daybed pavilion.',
         aspectNote: 'Exterior Grounds · Sunset Aspect',
-        motif: 'exterior',
+        image: '/src/assets/images/shoreline_villa_lekki_1797064396448.jpg',
+        imageAlt: 'The Shoreline Villa plunge pool, travertine deck, and timber daybed pavilion at sunset',
       },
       {
         id: 'shoreline-living',
-        title: 'Great Room & Kitchen',
-        caption: 'Generous entertaining salon opening seamlessly to the pool deck.',
-        aspectNote: 'Ground Floor · 8-Guest Dining',
-        motif: 'living',
+        title: 'Poolside Pavilion',
+        caption: 'Shaded outdoor entertaining loggia opening seamlessly onto coastal gardens.',
+        aspectNote: 'Ground Floor · 8-Guest Gathering',
+        image: '/src/assets/images/collection_luxury_villas_1797065286840.jpg',
+        imageAlt: 'Coastal villa facade with slatted timber louvres, stone pool deck, and tropical evening light',
       },
       {
         id: 'shoreline-bedroom',
         title: 'Four En-Suite Bedrooms',
         caption: 'Upper-level private suites with timber soffits and coastal light.',
         aspectNote: 'Upper Level · Four Suites',
-        motif: 'bedroom',
+        image: '/src/assets/images/aurelle_master_suite_1797065288054.jpg',
+        imageAlt: 'Spacious upper-level en-suite villa bedroom with warm timber panelling',
       },
     ],
-    illustrativeStatus: 'Illustrative demo listing · Subject to concierge verification',
+    availabilityStatus: 'Direct concierge booking · Immediate availability review',
   },
 ];
 

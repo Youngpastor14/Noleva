@@ -92,7 +92,7 @@ export function validatePropertyDatesAndGuests(
     return 'Check-out date must be after check-in date.';
   }
   if (nights < property.minimumStayNights) {
-    return `${property.name} has an illustrative minimum stay of ${property.minimumStayNights} nights.`;
+    return `${property.name} requires a minimum stay of ${property.minimumStayNights} nights.`;
   }
   if (guests < 1) {
     return 'Please select at least 1 guest.';

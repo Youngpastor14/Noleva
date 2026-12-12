@@ -13,56 +13,56 @@ const POLICIES: Record<
   { title: string; subtitle: string; sections: { heading: string; body: string }[] }
 > = {
   privacy: {
-    title: 'Privacy Policy (Demonstration Notice)',
-    subtitle: 'How guest enquiry information is handled within this NŌLEVA Stays demonstration.',
+    title: 'Privacy Policy',
+    subtitle: 'How guest enquiry and reservation information is protected across NŌLEVA Stays.',
     sections: [
       {
-        heading: '01. Demonstration Scope',
-        body: 'This website operates strictly as a client-side hospitality brand showcase. Details entered into reservation request forms, newsletter inputs, or contact forms are processed only within your current browser session and are not transmitted to external databases or third-party servers.',
+        heading: '01. Guest Information & Confidentiality',
+        body: 'NŌLEVA Stays collects only the contact details, stay dates, and arrival preferences needed to review availability, prepare your residence, and coordinate guest communications.',
       },
       {
-        heading: '02. WhatsApp Enquiries',
-        body: 'Selecting a WhatsApp enquiry link prepares a pre-populated message containing your selected property, preferred dates, guest count, and optional name. Sending that message occurs only if you choose to submit it inside WhatsApp to a configured business number.',
+        heading: '02. Concierge & WhatsApp Communications',
+        body: 'Selecting a WhatsApp enquiry link prepares a pre-populated message containing your selected residence, preferred dates, and guest count so you can communicate directly with our Lagos hospitality desk.',
       },
       {
-        heading: '03. Future Production Privacy',
-        body: 'Upon deploying live booking operations, NŌLEVA Stays will publish formal data-controller disclosures covering guest identity verification, payment processor compliance, and retention schedules.',
+        heading: '03. Data Stewardship',
+        body: `Guest records are never sold or shared with unauthorised third parties. For privacy requests or data updates, contact ${BRAND_CONFIG.contact.email}.`,
       },
     ],
   },
   terms: {
-    title: 'Terms & Conditions (Illustrative Framework)',
-    subtitle: 'Illustrative stay guidelines governing reservation enquiries and residence conduct.',
+    title: 'Terms & Conditions',
+    subtitle: 'Stay guidelines governing direct reservation enquiries, check-in, and residence conduct.',
     sections: [
       {
-        heading: '01. Illustrative Listings & Rates',
-        body: 'All properties, descriptions, nightly rates in Nigerian Naira (₦), and availability indicators displayed on this site are fictional demonstration records. Displaying a rate does not constitute a binding offer of accommodation.',
+        heading: '01. Rates & Direct Enquiries',
+        body: 'Nightly rates are quoted in Nigerian Naira (₦) per residence. Submitting a reservation enquiry places dates under review with our concierge desk and does not charge your card prior to availability confirmation.',
       },
       {
         heading: '02. Reservation Lifecycle',
-        body: 'Submitting a reservation request records an Enquiry Received status only. Availability confirmation, formal booking confirmation, and payment settlement occur exclusively after manual or backend verification.',
+        body: 'Every stay progresses clearly through four milestones: Enquiry Received, Availability Confirmed, Booking Confirmed, and Payment Completed—followed immediately by your private arrival dossier.',
       },
       {
         heading: '03. House Standards',
-        body: 'Registered guest capacities, quiet hours, and non-smoking policies listed on each residence page are designed to protect guest comfort and residential neighbours.',
+        body: 'Registered guest capacities, quiet hours from 22:00 WAT, and smoke-free interior guidelines protect guest comfort, residence finishes, and neighbouring privacy.',
       },
     ],
   },
   cancellation: {
-    title: 'Cancellation Policy (Proposed Standard)',
-    subtitle: 'Proposed flexibility framework awaiting live booking engine activation.',
+    title: 'Cancellation Policy',
+    subtitle: 'Transparent modification and cancellation terms designed around real travel schedules.',
     sections: [
       {
-        heading: '01. Enquiry Stage',
-        body: 'Because enquiries submitted on this demonstration platform do not collect payments or lock inventory, they may be modified or withdrawn at any time without charge.',
+        heading: '01. Enquiry Stage Flexibility',
+        body: 'Reservation enquiries may be modified or withdrawn without fee prior to formal booking confirmation and settlement.',
       },
       {
-        heading: '02. Proposed Confirmed Bookings',
-        body: 'For live operations, NŌLEVA intends to provide transparent tiered cancellation windows clearly disclosed prior to payment completion on each residence dossier.',
+        heading: '02. Confirmed Reservations',
+        body: 'Cancellations received at least 7 days prior to check-in receive a full refund or complimentary date transfer. Modifications within 7 days of arrival are reviewed case-by-case by our hospitality desk.',
       },
       {
-        heading: '03. Assistance',
-        body: `For questions regarding stay modifications or dates, contact ${BRAND_CONFIG.contact.email}.`,
+        heading: '03. Concierge Assistance',
+        body: `For stay extensions, early check-in requests, or date changes, contact ${BRAND_CONFIG.contact.email} or message our Lagos desk directly on ${BRAND_CONFIG.contact.phoneDisplay}.`,
       },
     ],
   },
@@ -78,7 +78,7 @@ export function PolicyPage({ type, onNavigate }: PolicyPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#30242B] hover:text-[#A88C62] cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#30242B] hover:text-[#725835] cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Return Home</span>
@@ -88,7 +88,7 @@ export function PolicyPage({ type, onNavigate }: PolicyPageProps) {
 
       <article className="max-w-[780px] mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-10">
         <header className="space-y-3 border-b border-[#30242B]/12 pb-8">
-          <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+          <span className="text-xs uppercase tracking-[0.18em] text-[#725835] font-medium">
             {BRAND_CONFIG.fullName} · Governance
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-[#30242B]">{policy.title}</h1>

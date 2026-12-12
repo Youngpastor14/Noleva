@@ -58,7 +58,7 @@ export function ContactPage() {
     <div className="bg-[#F8F6F2] min-h-screen">
       <section className="bg-[#F1E9E0] border-b border-[#30242B]/10 py-14 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-4">
-          <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+          <span className="text-xs uppercase tracking-[0.18em] text-[#725835] font-medium">
             Contact &amp; Concierge
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-[#30242B]">
@@ -76,7 +76,7 @@ export function ContactPage() {
         <div className="lg:col-span-5 space-y-8">
           <div className="bg-[#F1E9E0]/55 border border-[#30242B]/12 p-7 space-y-5">
             <h2 className="font-display text-2xl text-[#30242B]">
-              Concierge &amp; Office Details (Placeholder)
+              Concierge &amp; Office Details
             </h2>
             <dl className="space-y-4 text-sm">
               <div>
@@ -101,6 +101,12 @@ export function ContactPage() {
                   {BRAND_CONFIG.contact.phoneDisplay}
                 </dd>
               </div>
+              <div>
+                <dt className="text-xs text-[#393438]/70">Desk Hours</dt>
+                <dd className="text-[#30242B] font-medium mt-0.5">
+                  {BRAND_CONFIG.contact.conciergeHours}
+                </dd>
+              </div>
             </dl>
             <a
               href={quickWhatsAppUrl}
@@ -108,30 +114,27 @@ export function ContactPage() {
               rel="noopener noreferrer"
               className="w-full min-h-[44px] border border-[#30242B]/30 text-[#30242B] hover:bg-[#F8F6F2] transition-colors px-4 py-2.5 text-sm font-medium inline-flex items-center justify-center gap-2"
             >
-              <MessageCircle className="w-4 h-4 text-[#A88C62]" aria-hidden="true" />
-              <span>Open WhatsApp Enquiry Template</span>
+              <MessageCircle className="w-4 h-4 text-[#725835]" aria-hidden="true" />
+              <span>Message Concierge on WhatsApp</span>
             </a>
           </div>
 
-          <div
-            id="booking-integration"
-            className="bg-[#30242B] text-[#F1E9E0] p-7 space-y-4"
-          >
-            <span className="text-xs uppercase tracking-wider text-[#A88C62] font-medium">
-              Technical Architecture Note
+          <div className="bg-[#30242B] text-[#F1E9E0] p-7 space-y-4">
+            <span className="text-xs uppercase tracking-wider text-[#C9AE82] font-medium">
+              Tailored Assistance
             </span>
             <h3 className="font-display text-2xl text-[#F8F6F2]">
-              Required Backend Integrations
+              Bespoke Concierge Services
             </h3>
             <p className="text-xs text-[#F1E9E0]/80 leading-relaxed">
-              This site runs as a frontend demonstration without live payments or database
-              persistence. Connecting production operations requires:
+              Our Lagos team coordinates every practical detail ahead of check-in so your stay begins
+              effortlessly:
             </p>
             <ul className="space-y-3 text-xs text-[#F1E9E0]/85 leading-relaxed">
-              {BRAND_CONFIG.backendIntegrationNotes.map((note) => (
-                <li key={note.area} className="pt-2 border-t border-[#F1E9E0]/12">
-                  <strong className="block text-[#F8F6F2] font-medium">{note.area}</strong>
-                  <span>{note.detail}</span>
+              {BRAND_CONFIG.conciergeHighlights.map((item) => (
+                <li key={item.area} className="pt-2 border-t border-[#F1E9E0]/12">
+                  <strong className="block text-[#F8F6F2] font-medium">{item.area}</strong>
+                  <span>{item.detail}</span>
                 </li>
               ))}
             </ul>
@@ -146,16 +149,15 @@ export function ContactPage() {
                 <div className="w-11 h-11 bg-[#30242B] text-[#F1E9E0] flex items-center justify-center">
                   <Check className="w-5 h-5" />
                 </div>
-                <span className="block text-xs uppercase tracking-wider text-[#A88C62] font-medium">
-                  Enquiry received (Demo Preview)
+                <span className="block text-xs uppercase tracking-wider text-[#725835] font-medium">
+                  Enquiry received
                 </span>
                 <h2 className="font-display text-3xl text-[#30242B]">
                   Thank you, {name}.
                 </h2>
                 <p className="text-sm sm:text-base text-[#393438] leading-relaxed">
-                  Your message regarding <strong>{topic}</strong> has been captured in this
-                  demonstration interface. In production, this submission dispatches directly to our
-                  hospitality desk.
+                  Your message regarding <strong>{topic}</strong> has been received by our Lagos
+                  hospitality desk. A concierge specialist will reply promptly.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a

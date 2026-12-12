@@ -36,7 +36,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="bg-[#F1E9E0] border-b border-[#30242B]/10 py-16 lg:py-24">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#725835] font-medium">
               About {BRAND_CONFIG.name} · {BRAND_CONFIG.pronunciation}
             </span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] text-[#30242B] text-balance">
@@ -51,7 +51,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-5 flex justify-start lg:justify-end">
             <div className="bg-[#F8F6F2] border border-[#30242B]/12 p-8 sm:p-10 space-y-4 max-w-sm">
               <ArchEmblem tone="dark" className="w-10 h-10" />
-              <p className="text-xs uppercase tracking-wider text-[#A88C62] font-medium">
+              <p className="text-xs uppercase tracking-wider text-[#725835] font-medium">
                 Our Purpose
               </p>
               <p className="font-display text-2xl text-[#30242B] leading-snug">
@@ -67,7 +67,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-24 space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-5 space-y-3">
-            <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#725835] font-medium">
               Philosophy &amp; Approach
             </span>
             <h2 className="font-display text-3xl sm:text-4xl text-[#30242B] text-balance">
@@ -85,9 +85,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               curated residences paired with clear communication, coherent interior standards, and
               calm guidance from initial enquiry through departure.
             </p>
-            <p className="text-sm text-[#393438]/75 pt-2">
-              Note: This web experience presents {BRAND_CONFIG.fullName} as a demonstration brand
-              with illustrative properties and proposed hospitality standards.
+            <p>
+              Headquartered in Lagos with selected international destinations ahead,{' '}
+              {BRAND_CONFIG.fullName} invites discerning guests to experience residences that feel
+              effortlessly prepared from the moment they arrive.
             </p>
           </div>
         </div>
@@ -95,7 +96,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         {/* 4 Brand Pillars */}
         <div className="pt-12 border-t border-[#30242B]/12 space-y-8">
           <div className="space-y-2">
-            <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#725835] font-medium">
               Brand Pillars
             </span>
             <h2 className="font-display text-3xl text-[#30242B]">What guides every decision</h2>
@@ -107,7 +108,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 key={pillar.number}
                 className="bg-[#F1E9E0]/55 border border-[#30242B]/12 p-6 space-y-3"
               >
-                <span className="text-xs font-medium text-[#A88C62] tabular-nums">
+                <span className="text-xs font-medium text-[#725835] tabular-nums">
                   {pillar.number}
                 </span>
                 <h3 className="font-display text-2xl text-[#30242B]">{pillar.title}</h3>
@@ -120,7 +121,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         {/* Who We Host */}
         <div className="bg-[#30242B] text-[#F1E9E0] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#C9AE82] font-medium">
               Designed For
             </span>
             <h2 className="font-display text-3xl text-[#F8F6F2]">

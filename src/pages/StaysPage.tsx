@@ -143,7 +143,7 @@ export function StaysPage({
             {checkIn ? formatReadableDate(checkIn) : 'Check-in'} →{' '}
             {checkOut ? formatReadableDate(checkOut) : 'Check-out'}
           </span>
-          <Calendar className="w-4 h-4 text-[#A88C62] shrink-0" aria-hidden="true" />
+          <Calendar className="w-4 h-4 text-[#725835] shrink-0" aria-hidden="true" />
         </button>
         {selectedNights > 0 && (
           <p className="text-[11px] text-[#393438]/75 tabular-nums">
@@ -297,7 +297,7 @@ export function StaysPage({
       {/* Header Banner */}
       <section className="bg-[#F1E9E0] border-b border-[#30242B]/10 py-14 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-4">
-          <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+          <span className="text-xs uppercase tracking-[0.18em] text-[#725835] font-medium">
             Curated Lagos Collection
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-[#30242B] text-balance">
@@ -305,8 +305,7 @@ export function StaysPage({
           </h1>
           <p className="text-base text-[#393438]/85 max-w-2xl leading-relaxed">
             Explore thoughtfully curated apartments, penthouses, private residences, and coastal
-            villas across Lagos. All properties, nightly rates, and availability shown are
-            illustrative demonstration records.
+            villas across Lagos, each prepared for immediate comfort and direct concierge care.
           </p>
         </div>
       </section>
@@ -325,7 +324,7 @@ export function StaysPage({
             </button>
             <p className="text-sm text-[#393438] tabular-nums">
               Showing <strong className="font-medium text-[#30242B]">{filteredProperties.length}</strong>{' '}
-              of {PROPERTIES.length} illustrative residences
+              of {PROPERTIES.length} residences
             </p>
           </div>
 
@@ -369,7 +368,7 @@ export function StaysPage({
                 </h2>
                 <p className="text-sm text-[#393438]/85 max-w-md mx-auto leading-relaxed">
                   Try widening your nightly rate ceiling, adjusting guest capacity, or clearing
-                  selected amenities to view all five Lagos demonstration stays.
+                  selected amenities to view all five Lagos stays.
                 </p>
                 <div className="pt-2">
                   <button
@@ -388,7 +387,6 @@ export function StaysPage({
                     key={prop.id}
                     property={prop}
                     onSelect={onSelectProperty}
-                    variant="standard"
                   />
                 ))}
               </div>

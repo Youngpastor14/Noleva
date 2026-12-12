@@ -7,6 +7,7 @@ interface ResilientImageProps {
   className?: string;
   fallbackTitle?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function ResilientImage({
@@ -14,7 +15,8 @@ export function ResilientImage({
   alt,
   className = '',
   fallbackTitle,
-  loading = 'eager',
+  loading = 'lazy',
+  fetchPriority = 'auto',
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -23,7 +25,7 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#F1E9E0] text-[#30242B] border border-[#30242B]/10 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F1E9E0] text-[#30242B] p-6 text-center ${className}`}
       >
         <ArchEmblem tone="dark" className="w-10 h-10 mb-3 opacity-80" />
         <span className="font-display text-lg tracking-wide">
@@ -38,6 +40,8 @@ export function ResilientImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

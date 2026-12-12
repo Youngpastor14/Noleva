@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { JOURNAL_ARTICLES, JournalArticle, getArticleBySlug } from '../data/journal';
-import { JournalArtwork } from '../components/ArchitecturalPlates';
+import { ResilientImage } from '../components/ResilientImage';
 
 interface JournalPageProps {
   selectedSlug?: string;
@@ -22,7 +22,7 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/journal')}
-              className="inline-flex items-center gap-2 text-xs font-medium text-[#30242B] hover:text-[#A88C62] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-medium text-[#30242B] hover:text-[#725835] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to Journal Archive</span>
@@ -32,7 +32,7 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
 
         <article className="max-w-[780px] mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-10">
           <header className="space-y-4 border-b border-[#30242B]/12 pb-8">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A88C62] font-medium">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#725835] font-medium">
               <span>{article.publishedLabel}</span>
               <span aria-hidden="true">·</span>
               <span>{article.category}</span>
@@ -47,8 +47,14 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
             </p>
           </header>
 
-          <div className="aspect-[16/10] w-full overflow-hidden border border-[#30242B]/12">
-            <JournalArtwork motif={article.motif} />
+          <div className="aspect-[16/10] w-full overflow-hidden border border-[#30242B]/12 bg-[#30242B]">
+            <ResilientImage
+              src={article.image}
+              alt={article.imageAlt}
+              fallbackTitle={article.title}
+              loading="eager"
+              className="w-full h-full object-cover"
+            />
           </div>
 
           <div className="space-y-8 text-base sm:text-[17px] text-[#393438] leading-[1.8] max-w-prose">
@@ -94,7 +100,7 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(`/journal/${other.slug}`)}
-                    className="self-start text-sm font-medium text-[#30242B] hover:text-[#A88C62] cursor-pointer"
+                    className="self-start text-sm font-medium text-[#30242B] hover:text-[#725835] cursor-pointer"
                   >
                     Read article →
                   </button>
@@ -111,7 +117,7 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
     <div className="bg-[#F8F6F2] min-h-screen">
       <section className="bg-[#F1E9E0] border-b border-[#30242B]/10 py-14 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-4">
-          <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
+          <span className="text-xs uppercase tracking-[0.18em] text-[#725835] font-medium">
             The NŌLEVA Journal
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-[#30242B]">
@@ -135,10 +141,15 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate(`/journal/${item.slug}`)}
-                  className="w-full aspect-[16/10] overflow-hidden border-b border-[#30242B]/10 block cursor-pointer"
+                  className="w-full aspect-[16/10] overflow-hidden border-b border-[#30242B]/10 block cursor-pointer bg-[#30242B]"
                   aria-label={`Read ${item.title}`}
                 >
-                  <JournalArtwork motif={item.motif} />
+                  <ResilientImage
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fallbackTitle={item.title}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
+                  />
                 </button>
                 <div className="p-6 space-y-3">
                   <div className="flex items-center gap-2 text-xs text-[#393438]/70">
@@ -150,7 +161,7 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(`/journal/${item.slug}`)}
-                      className="text-left hover:text-[#A88C62] transition-colors cursor-pointer"
+                      className="text-left hover:text-[#725835] transition-colors cursor-pointer"
                     >
                       {item.title}
                     </button>
@@ -162,7 +173,7 @@ export function JournalPage({ selectedSlug, onNavigate }: JournalPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate(`/journal/${item.slug}`)}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#30242B] hover:text-[#A88C62] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#30242B] hover:text-[#725835] transition-colors cursor-pointer"
                 >
                   <span>Read article</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

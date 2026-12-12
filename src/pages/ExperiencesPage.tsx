@@ -52,13 +52,13 @@ export function ExperiencesPage({ onNavigate, onOpenBooking }: ExperiencesPagePr
       <section className="bg-[#30242B] text-[#F1E9E0] py-16 lg:py-24">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <span className="text-xs uppercase tracking-[0.18em] text-[#A88C62] font-medium">
-              The NŌLEVA Experience · Proposed Hospitality Standards
+            <span className="text-xs uppercase tracking-[0.18em] text-[#C9AE82] font-medium">
+              The NŌLEVA Experience · Hospitality Standards
             </span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] text-[#F8F6F2] text-balance">
               Hospitality built around how a stay truly feels.
             </h1>
-            <p className="text-base sm:text-lg text-[#F1E9E0]/85 max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-[#F1E9E0]/90 max-w-2xl leading-relaxed">
               Rather than mimicking a hotel lobby or leaving guests to manage an impersonal
               listing alone, NŌLEVA pairs private residential architecture with structured,
               attentive care.
@@ -70,7 +70,7 @@ export function ExperiencesPage({ onNavigate, onOpenBooking }: ExperiencesPagePr
               <p className="font-display italic text-xl text-[#F8F6F2]">
                 “Beautifully considered spaces. Effortless hospitality. Memorable stays.”
               </p>
-              <p className="text-xs text-[#B58F85]">NŌLEVA Brand Promise</p>
+              <p className="text-xs text-[#D8B9B0]">NŌLEVA Brand Promise</p>
             </div>
           </div>
         </div>
@@ -82,8 +82,8 @@ export function ExperiencesPage({ onNavigate, onOpenBooking }: ExperiencesPagePr
             Six dimensions of the guest journey
           </h2>
           <p className="text-sm text-[#393438]/80 leading-relaxed">
-            The standards outlined below reflect NŌLEVA’s proposed hospitality framework for our
-            curated residence portfolio.
+            The standards outlined below define NŌLEVA’s hospitality commitment across every curated
+            residence in our portfolio.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export function ExperiencesPage({ onNavigate, onOpenBooking }: ExperiencesPagePr
               key={chapter.index}
               className="bg-[#F1E9E0]/55 border border-[#30242B]/12 p-7 space-y-4"
             >
-              <span className="text-xs font-medium text-[#A88C62] tabular-nums">
+              <span className="text-xs font-medium text-[#725835] tabular-nums">
                 {chapter.index} · {chapter.subtitle}
               </span>
               <h3 className="font-display text-2xl text-[#30242B]">{chapter.title}</h3>
@@ -111,8 +111,8 @@ export function ExperiencesPage({ onNavigate, onOpenBooking }: ExperiencesPagePr
               Ready to explore our Lagos residences?
             </h2>
             <p className="text-sm sm:text-base text-[#393438]/85">
-              Compare {EXPERIENCE_PILLARS.length} foundational standards across five illustrative
-              residences or submit an enquiry with our team.
+              Compare {EXPERIENCE_PILLARS.length} foundational standards across our five signature
+              Lagos residences or submit an enquiry with our team.
             </p>
           </div>
           <div className="flex flex-wrap gap-4 shrink-0">

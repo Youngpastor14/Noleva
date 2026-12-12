@@ -28,55 +28,55 @@ export function Footer({ onNavigate, onOpenBooking }: FooterProps) {
             >
               <BrandMark tone="light" size="md" />
             </a>
-            <p className="text-sm text-[#F1E9E0]/80 leading-relaxed max-w-md">
+            <p className="text-sm text-[#F1E9E0]/85 leading-relaxed max-w-md">
               {BRAND_CONFIG.descriptor} headquartered in {BRAND_CONFIG.headquarters}. Thoughtfully
               curated apartments, penthouses, villas and private residences designed around comfort,
               privacy, and effortless hospitality.
             </p>
-            <p className="font-display italic text-lg text-[#A88C62]">
+            <p className="font-display italic text-lg text-[#C9AE82]">
               {BRAND_CONFIG.tagline}
             </p>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
             {/* Navigation */}
             <div>
-              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#B58F85] mb-4">
+              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#D8B9B0] mb-4">
                 Navigation
               </h3>
               <ul className="space-y-2.5 text-[#F1E9E0]/85">
                 <li>
-                  <a href="/" onClick={(e) => go(e, '/')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/" onClick={(e) => go(e, '/')} className="hover:text-[#C9AE82] transition-colors">
                     Home
                   </a>
                 </li>
                 <li>
-                  <a href="/stays" onClick={(e) => go(e, '/stays')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/stays" onClick={(e) => go(e, '/stays')} className="hover:text-[#C9AE82] transition-colors">
                     Stays
                   </a>
                 </li>
                 <li>
-                  <a href="/destinations" onClick={(e) => go(e, '/destinations')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/destinations" onClick={(e) => go(e, '/destinations')} className="hover:text-[#C9AE82] transition-colors">
                     Destinations
                   </a>
                 </li>
                 <li>
-                  <a href="/experiences" onClick={(e) => go(e, '/experiences')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/experiences" onClick={(e) => go(e, '/experiences')} className="hover:text-[#C9AE82] transition-colors">
                     Experiences
                   </a>
                 </li>
                 <li>
-                  <a href="/about" onClick={(e) => go(e, '/about')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/about" onClick={(e) => go(e, '/about')} className="hover:text-[#C9AE82] transition-colors">
                     About
                   </a>
                 </li>
                 <li>
-                  <a href="/journal" onClick={(e) => go(e, '/journal')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/journal" onClick={(e) => go(e, '/journal')} className="hover:text-[#C9AE82] transition-colors">
                     Journal
                   </a>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => go(e, '/contact')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/contact" onClick={(e) => go(e, '/contact')} className="hover:text-[#C9AE82] transition-colors">
                     Contact
                   </a>
                 </li>
@@ -85,7 +85,7 @@ export function Footer({ onNavigate, onOpenBooking }: FooterProps) {
 
             {/* Collections */}
             <div>
-              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#B58F85] mb-4">
+              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#D8B9B0] mb-4">
                 Collections
               </h3>
               <ul className="space-y-2.5 text-[#F1E9E0]/85">
@@ -94,7 +94,7 @@ export function Footer({ onNavigate, onOpenBooking }: FooterProps) {
                     <a
                       href={`/stays?collection=${col.slug}`}
                       onClick={(e) => go(e, `/stays?collection=${col.slug}`)}
-                      className="hover:text-[#A88C62] transition-colors"
+                      className="hover:text-[#C9AE82] transition-colors"
                     >
                       {col.title}
                     </a>
@@ -105,7 +105,7 @@ export function Footer({ onNavigate, onOpenBooking }: FooterProps) {
 
             {/* Destinations */}
             <div>
-              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#B58F85] mb-4">
+              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#D8B9B0] mb-4">
                 Destinations
               </h3>
               <ul className="space-y-2.5 text-[#F1E9E0]/85">
@@ -114,21 +114,21 @@ export function Footer({ onNavigate, onOpenBooking }: FooterProps) {
                     <a
                       href={`/destinations/${dest.slug}`}
                       onClick={(e) => go(e, `/destinations/${dest.slug}`)}
-                      className="hover:text-[#A88C62] transition-colors"
+                      className="hover:text-[#C9AE82] transition-colors"
                     >
                       {dest.name}
                     </a>
                   </li>
                 ))}
-                <li className="pt-2 text-xs text-[#F1E9E0]/55">
+                <li className="pt-2 text-xs text-[#F1E9E0]/70">
                   Future: {FUTURE_DESTINATIONS.map((d) => d.name).join(' · ')}
                 </li>
               </ul>
             </div>
 
             {/* Guest Support & Booking */}
-            <div>
-              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#B58F85] mb-4">
+            <div className="min-w-0">
+              <h3 className="font-sans text-xs font-medium tracking-wider uppercase text-[#D8B9B0] mb-4">
                 Guest Support
               </h3>
               <ul className="space-y-2.5 text-[#F1E9E0]/85">
@@ -136,49 +136,49 @@ export function Footer({ onNavigate, onOpenBooking }: FooterProps) {
                   <button
                     type="button"
                     onClick={onOpenBooking}
-                    className="hover:text-[#A88C62] transition-colors text-left cursor-pointer"
+                    className="hover:text-[#C9AE82] transition-colors text-left cursor-pointer"
                   >
                     Reservation Request
                   </button>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => go(e, '/contact')} className="hover:text-[#A88C62] transition-colors">
+                  <a href="/contact" onClick={(e) => go(e, '/contact')} className="hover:text-[#C9AE82] transition-colors">
                     Booking Assistance
                   </a>
                 </li>
-                <li className="text-xs text-[#F1E9E0]/70 leading-relaxed pt-1">
+                <li className="text-xs text-[#F1E9E0]/80 leading-relaxed pt-1 break-words">
                   Email: {BRAND_CONFIG.contact.email}
                 </li>
-                <li className="text-xs text-[#F1E9E0]/70 leading-relaxed">
+                <li className="text-xs text-[#F1E9E0]/80 leading-relaxed">
                   Concierge: {BRAND_CONFIG.contact.phoneDisplay}
                 </li>
-                <li className="text-xs text-[#F1E9E0]/60 leading-relaxed">
-                  Instagram · LinkedIn (Handles pending launch)
+                <li className="text-xs text-[#F1E9E0]/70 leading-relaxed">
+                  Instagram · LinkedIn (@nolevastays)
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Demonstration notice & Booking Information */}
-        <div className="py-6 border-b border-[#F1E9E0]/12 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[#F1E9E0]/70">
+        {/* Direct Hospitality & Concierge Notice */}
+        <div className="py-6 border-b border-[#F1E9E0]/12 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[#F1E9E0]/80">
           <p className="max-w-3xl leading-relaxed">
-            <strong className="font-medium text-[#F1E9E0]">Booking &amp; Demonstration Notice:</strong>{' '}
-            {BRAND_CONFIG.demonstrationNotice}
+            <strong className="font-medium text-[#F1E9E0]">Direct Reservations:</strong>{' '}
+            {BRAND_CONFIG.bookingNotice}
           </p>
           <a
-            href="/contact#booking-integration"
+            href="/contact"
             onClick={(e) => go(e, '/contact')}
-            className="text-[#A88C62] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            className="text-[#C9AE82] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
           >
-            Booking Architecture Notes →
+            Contact Concierge Desk →
           </a>
         </div>
 
         {/* Legal & Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#F1E9E0]/65">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#F1E9E0]/75">
           <p>
-            © {new Date().getFullYear()} {BRAND_CONFIG.fullName}. Fictional hospitality brand demonstration.
+            © {new Date().getFullYear()} {BRAND_CONFIG.fullName}. {BRAND_CONFIG.descriptor} · {BRAND_CONFIG.headquarters}.
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <a href="/privacy" onClick={(e) => go(e, '/privacy')} className="hover:text-[#F1E9E0] transition-colors">

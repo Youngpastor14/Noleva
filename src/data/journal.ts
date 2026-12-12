@@ -5,7 +5,8 @@ export interface JournalArticle {
   readTime: string;
   publishedLabel: string;
   excerpt: string;
-  motif: 'weekend' | 'details' | 'escape';
+  image: string;
+  imageAlt: string;
   leadParagraph: string;
   sections: {
     heading: string;
@@ -23,7 +24,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     publishedLabel: 'Journal · Volume I',
     excerpt:
       'A slower way to experience Lagos — pairing quiet architectural mornings with galleries, coastal light, and unhurried evening tables.',
-    motif: 'weekend',
+    image: '/src/assets/images/journal_lagos_morning_1797065782619.jpg',
+    imageAlt: 'Sunlit Lagos balcony terrace with pour-over coffee on a travertine table and tropical palms',
     leadParagraph:
       'Lagos is often introduced through its momentum, yet the city reveals a remarkably tender rhythm when you give your mornings room to breathe.',
     sections: [
@@ -53,7 +55,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     publishedLabel: 'Journal · Volume I',
     excerpt:
       'Why thoughtful lighting, clear arrival guidance, and tactile natural materials matter more than spectacle.',
-    motif: 'details',
+    image: '/src/assets/images/brand_intro_foyer_1797065287569.jpg',
+    imageAlt: 'Sunlit arched timber doorway and travertine console table welcoming guests into a NŌLEVA residence',
     leadParagraph:
       'Memorable hospitality rarely announces itself loudly. More often, it arrives in the quiet reassurance that someone thought through your evening before you walked through the doorway.',
     sections: [
@@ -83,7 +86,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     publishedLabel: 'Journal · Volume I',
     excerpt:
       'How to match a residence to the way you travel — whether you need an executive study, a walled courtyard, or a horizon terrace.',
-    motif: 'escape',
+    image: '/src/assets/images/collection_city_stays_1797065286553.jpg',
+    imageAlt: 'Calm city apartment living salon with bespoke oak desk and warm linen seating in Victoria Island',
     leadParagraph:
       'Every journey asks something different of the space you return to. Choosing well begins with understanding the pace of your visit.',
     sections: [

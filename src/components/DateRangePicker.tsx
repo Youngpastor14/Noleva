@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { getTodayIsoDate } from '../utils/booking';
 
 interface DateRangePickerProps {
@@ -26,7 +27,6 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
 
   const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-  // Monday = 0 ... Sunday = 6
   const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
 
   const monthLabel = firstDayOfMonth.toLocaleDateString('en-GB', {
@@ -71,13 +71,18 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
   ];
 
   return (
-    <div className="bg-[#F8F6F2] text-[#30242B] border border-[#30242B]/15 p-4 w-full max-w-xs shadow-lg">
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+      className="bg-[#F8F6F2] text-[#30242B] border border-[#30242B]/15 p-4 w-full sm:w-[320px] shadow-xl"
+    >
       <div className="flex items-center justify-between mb-3">
         <button
           type="button"
           onClick={handlePrevMonth}
           aria-label="Previous month"
-          className="w-9 h-9 flex items-center justify-center text-[#30242B] hover:bg-[#F1E9E0] transition-colors"
+          className="w-10 h-10 flex items-center justify-center text-[#30242B] hover:bg-[#F1E9E0] transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -86,7 +91,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
           type="button"
           onClick={handleNextMonth}
           aria-label="Next month"
-          className="w-9 h-9 flex items-center justify-center text-[#30242B] hover:bg-[#F1E9E0] transition-colors"
+          className="w-10 h-10 flex items-center justify-center text-[#30242B] hover:bg-[#F1E9E0] transition-colors cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -94,7 +99,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
 
       <div className="grid grid-cols-7 gap-1 text-center mb-1.5">
         {WEEKDAYS.map((wd) => (
-          <span key={wd} className="text-[11px] font-medium text-[#393438]/65 py-1">
+          <span key={wd} className="text-[11px] font-medium text-[#393438]/75 py-1">
             {wd}
           </span>
         ))}
@@ -103,7 +108,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
       <div className="grid grid-cols-7 gap-1">
         {cells.map((day, idx) => {
           if (!day) {
-            return <span key={`empty-${idx}`} className="h-9" />;
+            return <span key={`empty-${idx}`} className="h-10" />;
           }
           const iso = toIso(viewYear, viewMonth, day);
           const isPast = iso < todayIso;
@@ -118,13 +123,13 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
               disabled={isPast}
               onClick={() => handleDayClick(iso)}
               aria-label={iso}
-              className={`h-9 text-xs tabular-nums transition-colors ${
+              className={`h-10 text-xs tabular-nums transition-colors cursor-pointer ${
                 isPast
                   ? 'text-[#393438]/30 cursor-not-allowed'
                   : isStart || isEnd
                     ? 'bg-[#30242B] text-[#F1E9E0] font-medium'
                     : isInRange
-                      ? 'bg-[#B58F85]/25 text-[#30242B]'
+                      ? 'bg-[#B58F85]/30 text-[#30242B]'
                       : 'text-[#30242B] hover:bg-[#F1E9E0]'
               }`}
             >
@@ -138,7 +143,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
         <button
           type="button"
           onClick={() => onChange('', '')}
-          className="text-[#393438] hover:text-[#30242B] underline underline-offset-4 py-1"
+          className="text-[#393438] hover:text-[#30242B] underline underline-offset-4 py-2 px-1 cursor-pointer"
         >
           Clear dates
         </button>
@@ -146,12 +151,12 @@ export function DateRangePicker({ checkIn, checkOut, onChange, onClose }: DateRa
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 bg-[#30242B] text-[#F1E9E0] hover:bg-[#393438] transition-colors whitespace-nowrap"
+            className="min-h-[40px] px-4 py-2 bg-[#30242B] text-[#F1E9E0] hover:bg-[#393438] transition-colors whitespace-nowrap cursor-pointer"
           >
             Done
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }
